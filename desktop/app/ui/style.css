@@ -1,0 +1,48 @@
+/* Michroma (SIL Open Font License) is used for titles when fonts/Michroma-Regular.ttf is present. */
+@font-face{font-family:Michroma;src:local("Michroma"),url("fonts/Michroma-Regular.ttf")}
+html,body{height:100%;overflow:hidden}
+#app{height:100%}
+body{margin:0;background:#05103a}
+a{color:#a9ccff}a:hover{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+button:hover{color:#fff}
+input::placeholder{color:#a9bde3;opacity:1}
+/* Not :focus-visible: the window's engine does not count focus that a script moved, which is how the arrows work here. */
+[data-keys] button:focus,[data-keys] input:focus{outline:2px solid #dcebff;outline-offset:-2px}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes ripple{from{transform:scale(1);opacity:.7}to{transform:scale(1.5);opacity:0}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes fadein{from{opacity:0}}
+@keyframes rise{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes breathe{50%{opacity:.3}}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+@keyframes scanup{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-38px);opacity:0}}
+@keyframes scandown{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@keyframes pop{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes sway{0%,100%{transform:perspective(1100px) rotateX(3deg) rotateY(-4deg)}50%{transform:perspective(1100px) rotateX(1deg) rotateY(4deg)}}
+@keyframes hover{0%,100%{transform:perspective(700px) rotateY(-14deg) rotateX(5deg) translateY(0)}50%{transform:perspective(700px) rotateY(-10deg) rotateX(4deg) translateY(-5px)}}
+@keyframes hoverl{0%,100%{transform:perspective(700px) rotateY(14deg) rotateX(5deg) translateY(0)}50%{transform:perspective(700px) rotateY(10deg) rotateX(4deg) translateY(-5px)}}
+@keyframes slide{to{background-position:36px 0}}
+@keyframes slidev{to{background-position:0 36px}}
+@keyframes risez{from{transform:translateZ(-46px)}}
+@keyframes lift{0%,18%,88%,100%{transform:none}42%,64%{transform:translate3d(9px,9px,26px) rotateZ(28deg)}}
+@keyframes scanz{0%{transform:translateZ(1px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateZ(32px);opacity:0}}
+@keyframes scan2{from{background-position:0 -26px,0 0}to{background-position:0 26px,0 0}}
+@keyframes pingy{from{box-shadow:0 0 0 0 rgba(247,208,70,.95)}to{box-shadow:0 0 0 10px rgba(247,208,70,0)}}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(255,154,60,.95)}to{box-shadow:0 0 0 10px rgba(255,154,60,0)}}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.item:hover{background:rgba(143,184,255,.12)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes arrive{0%{background:rgba(255,154,60,.35)}100%{background:transparent}}
+@keyframes dash{to{stroke-dashoffset:-15}}
+.guard .guard-more{max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s ease}
+.guard:hover .guard-more,.guard:focus-within .guard-more{max-height:90px;opacity:1}
+/* Where the keyboard is: the row and the panel that hold the real focus. */
+[data-keys] section[data-comp]:not([data-comp=core]):has(:focus){border-color:#eef6ff!important;box-shadow:0 0 0 1px #eef6ff,0 0 28px rgba(125,180,255,.5),inset 0 1px 0 rgba(220,235,255,.22)!important}
+[data-keys] .item:has(:focus){box-shadow:inset 3px 0 0 #eef6ff,inset 0 0 0 999px rgba(143,184,255,.16)}
+textarea:focus{outline:2px solid #dcebff;outline-offset:-2px}
+textarea::placeholder{color:#a9bde3;opacity:1}
+textarea::-webkit-scrollbar{display:none}
+[data-overlay]:focus{outline:none}

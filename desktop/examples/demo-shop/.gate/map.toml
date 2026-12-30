@@ -1,0 +1,71 @@
+# An invented online shop, used by the demo mode.
+layers = ["Screens", "Services", "Data and outside"]
+
+[[part]]
+id = "store"
+name = "Storefront"
+kind = "screen"
+layer = "Screens"
+files = ["web/**"]
+talks_to = ["api"]
+look = { url = "http://127.0.0.1:3000", focus = "#checkout" }
+
+[[part]]
+id = "admin"
+name = "Admin panel"
+kind = "screen"
+layer = "Screens"
+files = ["admin/**"]
+talks_to = ["api"]
+
+[[part]]
+id = "api"
+name = "API"
+kind = "server"
+layer = "Services"
+files = ["api/**"]
+talks_to = ["auth", "db", "payments"]
+
+[[part]]
+id = "auth"
+name = "Sign-in"
+kind = "shield"
+layer = "Services"
+files = ["api/auth/**"]
+talks_to = ["secrets"]
+
+[[part]]
+id = "jobs"
+name = "Order emails"
+kind = "server"
+layer = "Services"
+files = ["jobs/**"]
+talks_to = ["db"]
+
+[[part]]
+id = "db"
+name = "Orders database"
+kind = "db"
+layer = "Data and outside"
+files = ["db/**", "migrations/**"]
+
+[[part]]
+id = "uploads"
+name = "Product images"
+kind = "store"
+layer = "Data and outside"
+files = ["uploads/**"]
+
+[[part]]
+id = "secrets"
+name = "API keys"
+kind = "vault"
+layer = "Data and outside"
+files = [".env.example"]
+
+[[part]]
+id = "payments"
+name = "Payments"
+kind = "cloud"
+layer = "Data and outside"
+files = []

@@ -1,0 +1,17 @@
+# Build output
+/dist/
+/target/
+/app/src-tauri/target/
+node_modules/
+
+# Never commit personal setup or secrets
+.env
+*.local.*
+/private/
+
+# Tauri build output
+/app/target/
+/app/gen/
+
+# Local tool folders
+/.claude/

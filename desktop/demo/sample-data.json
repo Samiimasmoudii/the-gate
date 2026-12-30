@@ -1,0 +1,185 @@
+{
+  "note": {
+    "name": "Morning note",
+    "state": "running",
+    "about": "Writes a short plan for the day at 08:00.",
+    "log": true,
+    "last": "Wed 23 Dec, 08:00",
+    "next": "Thu 24 Dec, 08:00",
+    "result": "finished without errors",
+    "note": {
+      "file": "/demo/2026-12-23-brief.md",
+      "written": 1797922800,
+      "text": "Yesterday: 3 commits to demo-shop, all on the checkout fix.\n\nToday, spend 45 minutes reviewing the sign-in change before anything else."
+    }
+  },
+  "tasks": [
+    {
+      "id": "review",
+      "title": "Review the sign-in change",
+      "who": "Nobody yet",
+      "state": "waiting",
+      "progress": [
+        0,
+        1
+      ],
+      "project": "demo-shop",
+      "building": [],
+      "pending": [
+        "auth"
+      ],
+      "files": [
+        [
+          "api/auth/login.py",
+          "changed"
+        ]
+      ]
+    },
+    {
+      "id": "checkout",
+      "title": "Fix the checkout button",
+      "who": "Claude",
+      "state": "working",
+      "progress": [
+        3,
+        5
+      ],
+      "project": "demo-shop",
+      "building": [
+        "store"
+      ],
+      "pending": [
+        "api"
+      ],
+      "files": [
+        [
+          "web/checkout.js",
+          "editing"
+        ],
+        [
+          "web/style.css",
+          "editing"
+        ],
+        [
+          "api/orders.py",
+          "next"
+        ]
+      ]
+    },
+    {
+      "id": "emails",
+      "title": "Order emails, retry on failure",
+      "who": "Agent",
+      "state": "stopped",
+      "progress": [
+        1,
+        3
+      ],
+      "project": "demo-shop",
+      "building": [],
+      "pending": [
+        "jobs"
+      ],
+      "files": [
+        [
+          "jobs/send.py",
+          "changed"
+        ]
+      ]
+    },
+    {
+      "id": "backup",
+      "title": "Nightly backup",
+      "who": "Runtime",
+      "state": "done",
+      "progress": [
+        1,
+        1
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "level": "warn",
+      "title": "Port 3000 is not answering",
+      "note": "The storefront preview stopped"
+    },
+    {
+      "level": "alert",
+      "title": "A change needs review",
+      "note": "Sign-in code changed yesterday"
+    }
+  ],
+  "status": [
+    {
+      "name": "Local model",
+      "state": "running",
+      "about": "A small language model on this machine, for quick private answers.",
+      "log": true,
+      "since": "Mon 21 Dec, 09:12"
+    },
+    {
+      "name": "Logs",
+      "state": "not set up",
+      "about": "Collects the logs of every service in one place.",
+      "log": false
+    }
+  ],
+  "projects": [
+    {
+      "name": "recipe-notes",
+      "days_ago": 12
+    },
+    {
+      "name": "home-sensors",
+      "days_ago": 6
+    },
+    {
+      "name": "portfolio-site",
+      "days_ago": 2
+    }
+  ],
+  "usage": {
+    "five_hours": 0.12,
+    "week": 0.38
+  },
+  "machine": {
+    "memory": 0.31,
+    "disk": 0.47
+  },
+  "panels": [
+    {
+      "name": "Nightly backup",
+      "state": "running",
+      "about": "Copies the shop database and images to the backup disk every night.",
+      "log": [
+        "Dec 23 02:00  Starting nightly backup",
+        "Dec 23 02:03  Copied 1,284 files (2.1 GB)",
+        "Dec 23 02:03  Finished nightly backup"
+      ],
+      "last": "Wed 23 Dec, 02:00",
+      "next": "Thu 24 Dec, 02:00",
+      "result": "finished without errors"
+    }
+  ],
+  "guard": {
+    "name": "Approvals",
+    "about": "Holds the keys for publishing. Nothing leaves this machine until you approve it.",
+    "state": "running",
+    "waiting": [
+      {
+        "title": "Open a pull request: fix the checkout button",
+        "repo": "demo-shop",
+        "status": "waiting",
+        "created": "2026-12-23T09:10:00+00:00"
+      }
+    ],
+    "last": {
+      "title": "Open a pull request: order email retries",
+      "repo": "demo-shop",
+      "status": "approved",
+      "created": "2026-12-22T16:40:00+00:00"
+    },
+    "total": 7
+  }
+}

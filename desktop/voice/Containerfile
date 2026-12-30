@@ -1,0 +1,11 @@
+# The speech engine of The Gate. Everything it needs is baked in, so it runs with --network=none.
+FROM docker.io/library/python:3.12-slim
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir --disable-pip-version-check -r /app/requirements.txt
+COPY fetch.py /app/fetch.py
+RUN python /app/fetch.py
+COPY models.sha256 /app/models.sha256
+RUN cd /models && sha256sum -c /app/models.sha256
+COPY engine.py /app/engine.py
+USER nobody
+CMD ["python", "-u", "/app/engine.py"]

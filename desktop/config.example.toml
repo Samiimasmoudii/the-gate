@@ -1,0 +1,49 @@
+# Copy to ~/.config/the-gate/config.toml. Everything here is optional.
+
+mode = "live"                 # "demo" shows the invented data
+core_name = "The Gate"        # the name on the core, in the captions and in the spoken voice
+projects = ["~/projects/*"]   # folders that may hold .gate/map.toml; agents start inside these
+ideas = ""                    # a folder for "save this for later": one dated folder per idea, committed if in git
+notes = ""                    # a folder with projects/NAME.log.md and NOW.md, to suggest a new agent's task
+
+# Things to watch. Remove the "# " to use them.
+# [[service]]
+# name = "Web preview"
+# port = 3000                   # shown as running when something answers on 127.0.0.1
+#
+# about = "The shop's storefront while you work on it."   # shown under the name and read aloud
+#
+# [[service]]
+# name = "Nightly backup"
+# unit = "backup.timer"         # a systemd user unit: its log, last and next run are shown
+# panel = true                  # in a component of its own instead of in Status
+#
+# [[service]]
+# name = "Morning note"
+# unit = "brief.timer"
+# note = "~/notes/*-brief.md"   # the newest file is shown in its own component and read out when a new one appears
+#
+# An approval service, shown fixed at the bottom and tied to the core. The Gate reads
+# http://127.0.0.1:<port><path>: a JSON list of requests, each with "title", "repo",
+# "status" ("waiting" or a decision) and "created".
+# [guard]
+# name = "Approvals"
+# port = 8790
+# path = "/requests.json"
+# about = "Nothing is published until you approve it."
+
+[voice]
+enabled = true
+voice = "bm_george"           # a Kokoro voice, or a blend: "bm_george:0.6+bm_fable:0.4"
+speed = 0.95                  # 1.0 is Kokoro's own pace
+address = ""                  # how it may address you now and then, such as your first name; empty: not at all
+announce_done = true          # speak when an agent finishes
+duck = 0.20                   # other sound while it listens or speaks (20%); 1 turns it off
+model = "sonnet"              # the Claude model that answers
+
+[agent]
+model = ""                    # empty: your Claude default
+folder = "~/projects"         # where an agent with no project of its own starts
+permission_mode = "default"
+# Allowed without asking. Everything else asks. Edits stay inside the folder the agent was started in.
+allowed_tools = ["Edit(./**)", "Bash(git status:*)", "Bash(git switch -c:*)"]
